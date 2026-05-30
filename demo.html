@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lit Component Demo</title>
+ <link
+      rel="stylesheet"
+      media="all"
+      href="https://raleighnc.gov/themes/custom/cityofraleigh/build/libraries/global/global.css?t3u1ld"
+      data-onload-media="all"
+      onload="
+        this.onload = null;
+        this.media = this.dataset.onloadMedia;
+      "
+    />
+    <link
+      rel="stylesheet"
+      media="all"
+      href="https://raleighnc.gov/themes/custom/cityofraleigh/fonts/typold/fonts.css?t3u1ld"
+      data-onload-media="all"
+      onload="
+        this.onload = null;
+        this.media = this.dataset.onloadMedia;
+      "
+    />  
+</head>
+<body>
+    <closure-map
+      map-id="9b844abd77514bd698ba9af45f92db48"
+      project="Person Street Closures"
+    ></closure-map>
+  <!-- Import your production bundle -->
+<script type="module">
+  import './dist/raleigh-map-components-lit.es.js';
+  
+  customElements.whenDefined('closure-map').then(() => {
+    console.log('closure-map is defined');
+    const el = document.querySelector('closure-map');
+    console.log('mapId:', el.mapId);
+    console.log('project:', el.project);
+    console.log('innerHTML:', el.innerHTML);
+  });
+</script>
+</body>
+</html>
